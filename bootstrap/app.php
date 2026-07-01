@@ -16,6 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
    ->withMiddleware(function (Middleware $middleware) {
     $middleware->alias([
         'verify.device.api.key' => \App\Http\Middleware\VerifyDeviceApiKey::class,
+        'apply.school.theme' => \App\Http\Middleware\ApplySchoolTheme::class,
+    ]);
+    
+    // Apply school theme middleware to authenticated web requests
+    $middleware->web(append: [
+        \App\Http\Middleware\ApplySchoolTheme::class,
     ]);
 })
     ->withExceptions(function (Exceptions $exceptions): void {
