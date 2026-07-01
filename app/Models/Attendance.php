@@ -2,39 +2,35 @@
 
 namespace App\Models;
 
-use App\Enums\AttendanceStatus;
-use App\Models\Traits\Tenantable;
-use App\Models\Traits\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * Attendance model – daily attendance record per student.
- */
 class Attendance extends Model
 {
-    use Tenantable, Auditable;
+    protected $table = 'attendances';
 
     protected $fillable = [
-        'school_id', 'student_id', 'date', 'check_in_time',
-        'check_out_time', 'status',
+        'employee_id',
+        'date',
+        'check_in',
+        'check_out',
+        'status',
+        'notes',
+        'check_in_location',
+        'check_out_location',
     ];
 
     protected function casts(): array
     {
         return [
             'date' => 'date',
-            'status' => AttendanceStatus::class,
+            'check_in' => 'datetime:H:i',
+            'check_out' => 'datetime:H:i',
         ];
     }
 
-    public function school(): BelongsTo
+    public function employee(): BelongsTo
     {
-        return $this->belongsTo(School::class);
-    }
-
-    public function student(): BelongsTo
-    {
-        return $this->belongsTo(Student::class);
+        return $this->belongsTo(Employee::class);
     }
 }
