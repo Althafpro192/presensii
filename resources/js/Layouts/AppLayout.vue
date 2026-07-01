@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import { 
     HomeIcon, 
@@ -16,13 +16,6 @@ import {
 const page = usePage();
 const user = page.props.auth?.user;
 const role = user?.role;
-const theme = computed(() => page.props.theme || {});
-
-// Dynamic theme colors from school settings
-const primaryColor = computed(() => theme.value.primary_color || '#6366F1');
-const secondaryColor = computed(() => theme.value.secondary_color || '#3f37c9');
-const schoolName = computed(() => theme.value.school_name || 'Sistem Presensi');
-const logoPath = computed(() => theme.value.logo_path);
 
 const isSidebarOpen = ref(false);
 
@@ -56,7 +49,7 @@ onMounted(() => {
             });
     }
 });
-</script>
+</script>  <!-- ← INI YANG KURANG! -->
 
 <template>
     <div class="min-h-screen bg-slate-100 flex font-sans">
@@ -66,8 +59,7 @@ onMounted(() => {
             :class="{ '-translate-x-full': !isSidebarOpen, 'translate-x-0': isSidebarOpen }"
         >
             <div class="h-[56px] flex items-center px-6 border-b border-slate-800">
-                <img v-if="logoPath" :src="logoPath" :alt="schoolName" class="h-8 w-auto mr-3" />
-                <span class="font-medium text-[16px]">{{ schoolName }}</span>
+                <span class="font-medium text-[16px]">Sistem Presensi</span>
             </div>
 
             <div class="p-4">
